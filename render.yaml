@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: predict-forest-fire
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn -b 0.0.0.0:$PORT application:application
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.10
